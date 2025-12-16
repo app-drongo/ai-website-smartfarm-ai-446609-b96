@@ -1,202 +1,180 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
-import { useSmartNavigation } from '@/hooks/useSmartNavigation';
+import Link from 'next/link';
+import { Leaf, Twitter, Facebook, Linkedin, Mail } from 'lucide-react';
 
-const DEFAULT_FOOTER = {
-  companyName: 'AgriSmart AI',
-  tagline:
-    'Revolutionizing agriculture with intelligent AI-powered farming solutions for maximum yield',
-  description:
-    'Leading the future of sustainable farming through cutting-edge artificial intelligence and precision agriculture technology.',
-
-  // Company Links
-  companyLinks: [
-    { label: 'About Us', href: '/about' },
-    { label: 'Careers', href: '/careers' },
+const navigation = {
+  product: [
+    { name: 'Features', href: '/#features' },
+    { name: 'Pricing', href: '/pricing' },
+    { name: 'API', href: '/api' },
+    { name: 'Documentation', href: '/docs' },
   ],
-
-  // Legal Links
-  legalLinks: [
-    { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
+  company: [
+    { name: 'About', href: '/about' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Careers', href: '/careers' },
+    { name: 'Contact', href: '/contact' },
   ],
-
-  // Social Links
-  socialLinks: [
-    { platform: 'Facebook', href: 'https://facebook.com', icon: 'facebook' },
-    { platform: 'Twitter', href: 'https://twitter.com', icon: 'twitter' },
-    { platform: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
+  support: [
+    { name: 'Help Center', href: '/help' },
+    { name: 'Community', href: '/community' },
+    { name: 'Status', href: '/status' },
+    { name: 'Security', href: '/security' },
   ],
+  legal: [
+    { name: 'Privacy', href: '/privacy' },
+    { name: 'Terms', href: '/terms' },
+    { name: 'Cookie Policy', href: '/cookies' },
+    { name: 'Licenses', href: '/licenses' },
+  ],
+};
 
-  // Contact Info
-  contactEmail: 'contact@agrismart.ai',
-  contactPhone: '+1 (555) 123-4567',
-  address: '123 Innovation Drive, Tech Valley, CA 94025',
+const social = [
+  {
+    name: 'Twitter',
+    href: 'https://twitter.com/smartfarmai',
+    icon: Twitter,
+  },
+  {
+    name: 'Facebook',
+    href: 'https://facebook.com/smartfarmai',
+    icon: Facebook,
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://linkedin.com/company/smartfarmai',
+    icon: Linkedin,
+  },
+  {
+    name: 'Email',
+    href: 'mailto:hello@smartfarmai.com',
+    icon: Mail,
+  },
+];
 
-  // Newsletter
-  newsletterTitle: 'Stay Updated',
-  newsletterDescription: 'Get the latest insights on AI farming technology',
-  newsletterPlaceholder: 'Enter your email',
-  newsletterButtonText: 'Subscribe',
-
-  // Copyright
-  copyrightText: '© 2024 AgriSmart AI. All rights reserved.',
-} as const;
-
-type FooterProps = Partial<typeof DEFAULT_FOOTER>;
-
-export default function Footer(props: FooterProps) {
-  const config = { ...DEFAULT_FOOTER, ...props };
-  const navigate = useSmartNavigation();
-
-  const handleLinkClick = (href: string) => {
-    if (href.startsWith('http')) {
-      window.open(href, '_blank', 'noopener,noreferrer');
-    } else {
-      navigate(href);
-    }
-  };
-
-  const getSocialIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'facebook':
-        return <Facebook className="h-5 w-5" />;
-      case 'twitter':
-        return <Twitter className="h-5 w-5" />;
-      case 'linkedin':
-        return <Linkedin className="h-5 w-5" />;
-      default:
-        return <Mail className="h-5 w-5" />;
-    }
-  };
-
+export default function Footer() {
   return (
-    <footer id="footer" className="bg-card text-card-foreground border-t border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        {/* Main Footer Content */}
-        <div className="grid gap-8 lg:grid-cols-4 md:grid-cols-2">
-          {/* Company Info */}
-          <div className="lg:col-span-2">
-            <div className="mb-4">
-              <h3 className="text-2xl font-bold text-primary mb-2">
-                <span data-editable="companyName">{config.companyName}</span>
-              </h3>
-              <p className="text-sm text-muted-foreground mb-4">
-                <span data-editable="tagline">{config.tagline}</span>
-              </p>
-              <p className="text-sm text-muted-foreground max-w-md">
-                <span data-editable="description">{config.description}</span>
-              </p>
-            </div>
-
-            {/* Contact Info */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Mail className="h-4 w-4" />
-                <span data-editable="contactEmail">{config.contactEmail}</span>
+    <footer className="bg-background border-t border-border">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-2">
+            <Link href="/" className="flex items-center space-x-2 mb-4">
+              <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-lg">
+                <Leaf className="h-5 w-5 text-primary-foreground" />
               </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4" />
-                <span data-editable="contactPhone">{config.contactPhone}</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4" />
-                <span data-editable="address">{config.address}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h4 className="font-semibold mb-4 text-foreground">Company</h4>
-            <ul className="space-y-2">
-              {config.companyLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Button
-                    variant="ghost"
-                    className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground justify-start"
-                    onClick={() => handleLinkClick(link.href)}
-                    data-editable-href={`companyLinks[${idx}].href`}
-                    data-href={link.href}
-                  >
-                    <span data-editable={`companyLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal Links */}
-          <div>
-            <h4 className="font-semibold mb-4 text-foreground">Legal</h4>
-            <ul className="space-y-2">
-              {config.legalLinks.map((link, idx) => (
-                <li key={idx}>
-                  <Button
-                    variant="ghost"
-                    className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground justify-start"
-                    onClick={() => handleLinkClick(link.href)}
-                    data-editable-href={`legalLinks[${idx}].href`}
-                    data-href={link.href}
-                  >
-                    <span data-editable={`legalLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Newsletter Section */}
-        <div className="mt-12 pt-8 border-t border-border">
-          <div className="max-w-md">
-            <h4 className="font-semibold mb-2 text-foreground">
-              <span data-editable="newsletterTitle">{config.newsletterTitle}</span>
-            </h4>
-            <p className="text-sm text-muted-foreground mb-4">
-              <span data-editable="newsletterDescription">{config.newsletterDescription}</span>
+              <span className="font-bold text-xl text-foreground">SmartFarm AI</span>
+            </Link>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+              Transforming agriculture with AI-powered intelligence. 
+              Maximize yields, reduce costs, and optimize resources.
             </p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder={config.newsletterPlaceholder}
-                className="flex-1 px-3 py-2 text-sm bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
-                data-editable="newsletterPlaceholder"
-              />
-              <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <span data-editable="newsletterButtonText">{config.newsletterButtonText}</span>
-              </Button>
+            <div className="flex space-x-4">
+              {social.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="sr-only">{item.name}</span>
+                    <Icon className="h-5 w-5" />
+                  </a>
+                );
+              })}
             </div>
+          </div>
+
+          {/* Product */}
+          <div>
+            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
+              Product
+            </h3>
+            <ul className="space-y-3">
+              {navigation.product.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
+              Company
+            </h3>
+            <ul className="space-y-3">
+              {navigation.company.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
+              Support
+            </h3>
+            <ul className="space-y-3">
+              {navigation.support.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
+              Legal
+            </h3>
+            <ul className="space-y-3">
+              {navigation.legal.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <Separator className="my-8" />
-
-        {/* Bottom Section */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
-            <span data-editable="copyrightText">{config.copyrightText}</span>
-          </p>
-
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            {config.socialLinks.map((social, idx) => (
-              <Button
-                key={idx}
-                variant="ghost"
-                size="sm"
-                className="h-9 w-9 p-0 text-muted-foreground hover:text-foreground hover:bg-accent"
-                onClick={() => handleLinkClick(social.href)}
-                data-editable-href={`socialLinks[${idx}].href`}
-                data-href={social.href}
-                aria-label={social.platform}
-              >
-                {getSocialIcon(social.icon)}
-              </Button>
-            ))}
+        {/* Bottom */}
+        <div className="mt-12 pt-8 border-t border-border">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <p className="text-muted-foreground text-sm">
+              © {new Date().getFullYear()} SmartFarm AI. All rights reserved.
+            </p>
+            <p className="text-muted-foreground text-sm mt-4 md:mt-0">
+              Made with ❤️ for farmers worldwide
+            </p>
           </div>
         </div>
       </div>
