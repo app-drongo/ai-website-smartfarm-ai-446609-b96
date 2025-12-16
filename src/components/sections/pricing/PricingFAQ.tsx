@@ -14,37 +14,37 @@ const DEFAULT_PRICING_FAQ = {
     {
       id: 'trial',
       question: 'Do you offer a free trial?',
-      answer: 'Yes! All plans come with a 14-day free trial. You can explore all features without providing a credit card. After the trial, you can choose to upgrade to a paid plan or continue with our limited free tier.'
+      answer: 'Yes! We offer a 14-day free trial for our Professional and Enterprise plans. No credit card required. You can also use our Starter plan forever at no cost.'
     },
     {
       id: 'cancel',
       question: 'Can I cancel my subscription anytime?',
-      answer: 'Absolutely. You can cancel your subscription at any time from your account settings. There are no cancellation fees or long-term contracts. Your access will continue until the end of your current billing period.'
+      answer: 'Absolutely. You can cancel your subscription at any time from your account settings. There are no cancellation fees or long-term contracts.'
     },
     {
       id: 'upgrade',
       question: 'Can I upgrade or downgrade my plan?',
-      answer: 'Yes, you can change your plan at any time. When upgrading, you\'ll be charged the prorated difference immediately. When downgrading, the change will take effect at your next billing cycle, and you\'ll receive account credit for the difference.'
-    },
-    {
-      id: 'enterprise',
-      question: 'What\'s included in the Enterprise plan?',
-      answer: 'Our Enterprise plan includes unlimited monitoring, dedicated account management, custom integrations, white-label options, advanced analytics, priority support, and custom training. Pricing is based on your specific needs and farm size.'
-    },
-    {
-      id: 'support',
-      question: 'What kind of support do you provide?',
-      answer: 'Starter plans include email support with 24-hour response time. Professional plans get priority email and chat support. Enterprise customers have access to phone support and a dedicated account manager.'
+      answer: 'Yes, you can change your plan at any time. When upgrading, you\'ll be charged the prorated difference immediately. When downgrading, the change takes effect at your next billing cycle.'
     },
     {
       id: 'data',
       question: 'What happens to my data if I cancel?',
-      answer: 'Your data remains accessible for 30 days after cancellation. You can export all your historical data, reports, and analytics during this period. After 30 days, data is permanently deleted from our servers for security.'
+      answer: 'Your data remains accessible for 30 days after cancellation. You can export all your data during this period. After 30 days, data is permanently deleted for security reasons.'
+    },
+    {
+      id: 'support',
+      question: 'What kind of support do you provide?',
+      answer: 'All plans include email support. Professional plans get priority support with faster response times. Enterprise customers receive 24/7 phone and email support with a dedicated account manager.'
+    },
+    {
+      id: 'custom',
+      question: 'Do you offer custom pricing for large farms?',
+      answer: 'Yes! For farms over 1000 acres or organizations with special requirements, we offer custom pricing and features. Contact our sales team to discuss your specific needs.'
     },
     {
       id: 'payment',
       question: 'What payment methods do you accept?',
-      answer: 'We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for Enterprise customers. All payments are processed securely through our encrypted payment system.'
+      answer: 'We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for Enterprise customers. All payments are processed securely.'
     },
     {
       id: 'refund',
@@ -86,7 +86,7 @@ export default function PricingFAQ(props: PricingFAQProps) {
                     {faq.question}
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pb-6">
+                <AccordionContent className="pb-6 pt-2">
                   <p className="text-muted-foreground leading-relaxed" data-editable={`faqs[${idx}].answer`}>
                     {faq.answer}
                   </p>
@@ -96,16 +96,16 @@ export default function PricingFAQ(props: PricingFAQProps) {
           </Accordion>
         </div>
 
-        {/* Contact CTA */}
+        {/* Bottom CTA */}
         <div className="text-center mt-16">
           <p className="text-muted-foreground mb-4">
-            Still have questions? We're here to help.
+            Still have questions?
           </p>
           <a
             href="/contact"
-            className="text-primary hover:text-primary/80 font-medium underline underline-offset-4"
+            className="text-primary hover:underline font-medium"
           >
-            Contact our support team
+            Contact our support team →
           </a>
         </div>
       </div>

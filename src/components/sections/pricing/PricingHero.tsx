@@ -6,13 +6,13 @@ import { CheckCircle } from 'lucide-react';
 const DEFAULT_PRICING_HERO = {
   title: 'Simple, Transparent Pricing',
   subtitle: 'Choose the perfect plan for your farming operation. Scale up or down as your needs change.',
-  description: 'All plans include our core AI-powered features with 24/7 support. No hidden fees, no long-term contracts.',
-  trustBadge: 'Trusted by 500+ Farms Worldwide',
+  description: 'All plans include our core AI monitoring features, 24/7 support, and regular updates. No hidden fees, no long-term contracts.',
+  trustBadge: '30-Day Money-Back Guarantee',
   benefits: [
     'Cancel anytime',
-    '30-day money-back guarantee',
-    'Free migration assistance',
-    '24/7 expert support'
+    'No setup fees',
+    'Free migration support',
+    '99.9% uptime guarantee'
   ]
 } as const;
 
@@ -53,7 +53,7 @@ export default function PricingHero(props: PricingHeroProps) {
             {config.benefits.map((benefit, idx) => (
               <div key={idx} className="flex items-center justify-center text-sm">
                 <CheckCircle className="h-4 w-4 text-primary mr-2 flex-shrink-0" />
-                <span data-editable={`benefits[${idx}]`} className="text-center">
+                <span data-editable={`benefits[${idx}]`} className="text-muted-foreground">
                   {benefit}
                 </span>
               </div>

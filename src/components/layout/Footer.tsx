@@ -1,164 +1,136 @@
 'use client';
 
 import Link from 'next/link';
-import { Leaf, Twitter, Facebook, Linkedin, Mail } from 'lucide-react';
+import { Leaf, Mail, Phone, MapPin } from 'lucide-react';
 
-const navigation = {
-  product: [
-    { name: 'Features', href: '/#features' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'API', href: '/api' },
-    { name: 'Documentation', href: '/docs' },
-  ],
-  company: [
-    { name: 'About', href: '/about' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Careers', href: '/careers' },
-    { name: 'Contact', href: '/contact' },
-  ],
-  support: [
-    { name: 'Help Center', href: '/help' },
-    { name: 'Community', href: '/community' },
-    { name: 'Status', href: '/status' },
-    { name: 'Security', href: '/security' },
-  ],
-  legal: [
-    { name: 'Privacy', href: '/privacy' },
-    { name: 'Terms', href: '/terms' },
-    { name: 'Cookie Policy', href: '/cookies' },
-    { name: 'Licenses', href: '/licenses' },
-  ],
-};
+const DEFAULT_FOOTER = {
+  brand: {
+    name: 'SmartFarm AI',
+    description: 'Transforming agriculture with intelligent AI-powered solutions for modern farming operations.'
+  },
+  links: {
+    product: [
+      { name: 'Features', href: '/#features' },
+      { name: 'Pricing', href: '/pricing' },
+      { name: 'Demo', href: '/demo' },
+      { name: 'API', href: '/api' }
+    ],
+    company: [
+      { name: 'About', href: '/about' },
+      { name: 'Blog', href: '/blog' },
+      { name: 'Careers', href: '/careers' },
+      { name: 'Contact', href: '/contact' }
+    ],
+    support: [
+      { name: 'Help Center', href: '/help' },
+      { name: 'Documentation', href: '/docs' },
+      { name: 'Status', href: '/status' },
+      { name: 'Community', href: '/community' }
+    ],
+    legal: [
+      { name: 'Privacy Policy', href: '/privacy' },
+      { name: 'Terms of Service', href: '/terms' },
+      { name: 'Cookie Policy', href: '/cookies' },
+      { name: 'GDPR', href: '/gdpr' }
+    ]
+  },
+  contact: {
+    email: 'hello@smartfarm-ai.com',
+    phone: '+1 (555) 123-4567',
+    address: '123 Innovation Drive, Tech Valley, CA 94000'
+  },
+  copyright: '© 2024 SmartFarm AI. All rights reserved.'
+} as const;
 
-const social = [
-  {
-    name: 'Twitter',
-    href: 'https://twitter.com/smartfarmai',
-    icon: Twitter,
-  },
-  {
-    name: 'Facebook',
-    href: 'https://facebook.com/smartfarmai',
-    icon: Facebook,
-  },
-  {
-    name: 'LinkedIn',
-    href: 'https://linkedin.com/company/smartfarmai',
-    icon: Linkedin,
-  },
-  {
-    name: 'Email',
-    href: 'mailto:hello@smartfarmai.com',
-    icon: Mail,
-  },
-];
+type FooterProps = Partial<typeof DEFAULT_FOOTER>;
 
-export default function Footer() {
+export default function Footer(props: FooterProps) {
+  const config = { ...DEFAULT_FOOTER, ...props };
+
   return (
-    <footer className="bg-background border-t border-border">
+    <footer className="bg-muted/30 text-foreground border-t border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
-          {/* Brand */}
-          <div className="col-span-2 md:col-span-2">
-            <Link href="/" className="flex items-center space-x-2 mb-4">
-              <div className="flex items-center justify-center w-8 h-8 bg-primary rounded-lg">
-                <Leaf className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <span className="font-bold text-xl text-foreground">SmartFarm AI</span>
-            </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              Transforming agriculture with AI-powered intelligence. 
-              Maximize yields, reduce costs, and optimize resources.
+        <div className="grid gap-8 lg:grid-cols-5">
+          {/* Brand Section */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center space-x-2 mb-4">
+              <Leaf className="h-8 w-8 text-primary" />
+              <span className="text-xl font-bold" data-editable="brand.name">
+                {config.brand.name}
+              </span>
+            </div>
+            <p className="text-muted-foreground mb-6 max-w-md" data-editable="brand.description">
+              {config.brand.description}
             </p>
-            <div className="flex space-x-4">
-              {social.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="sr-only">{item.name}</span>
-                    <Icon className="h-5 w-5" />
-                  </a>
-                );
-              })}
+            
+            {/* Contact Info */}
+            <div className="space-y-3">
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Mail className="h-4 w-4 mr-2" />
+                <span data-editable="contact.email">{config.contact.email}</span>
+              </div>
+              <div className="flex items-center text-sm text-muted-foreground">
+                <Phone className="h-4 w-4 mr-2" />
+                <span data-editable="contact.phone">{config.contact.phone}</span>
+              </div>
+              <div className="flex items-start text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4 mr-2 mt-0.5" />
+                <span data-editable="contact.address">{config.contact.address}</span>
+              </div>
             </div>
           </div>
 
-          {/* Product */}
+          {/* Product Links */}
           <div>
-            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
-              Product
-            </h3>
+            <h3 className="font-semibold mb-4">Product</h3>
             <ul className="space-y-3">
-              {navigation.product.map((item) => (
-                <li key={item.name}>
+              {config.links.product.map((link, idx) => (
+                <li key={link.href}>
                   <Link
-                    href={item.href}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
+                    href={link.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-editable={`links.product[${idx}].name`}
+                    data-editable-href={`links.product[${idx}].href`}
                   >
-                    {item.name}
+                    {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company */}
+          {/* Company Links */}
           <div>
-            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
-              Company
-            </h3>
+            <h3 className="font-semibold mb-4">Company</h3>
             <ul className="space-y-3">
-              {navigation.company.map((item) => (
-                <li key={item.name}>
+              {config.links.company.map((link, idx) => (
+                <li key={link.href}>
                   <Link
-                    href={item.href}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
+                    href={link.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-editable={`links.company[${idx}].name`}
+                    data-editable-href={`links.company[${idx}].href`}
                   >
-                    {item.name}
+                    {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Support Links */}
           <div>
-            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
-              Support
-            </h3>
+            <h3 className="font-semibold mb-4">Support</h3>
             <ul className="space-y-3">
-              {navigation.support.map((item) => (
-                <li key={item.name}>
+              {config.links.support.map((link, idx) => (
+                <li key={link.href}>
                   <Link
-                    href={item.href}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
+                    href={link.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-editable={`links.support[${idx}].name`}
+                    data-editable-href={`links.support[${idx}].href`}
                   >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h3 className="text-sm font-semibold text-foreground tracking-wider uppercase mb-4">
-              Legal
-            </h3>
-            <ul className="space-y-3">
-              {navigation.legal.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-200 text-sm"
-                  >
-                    {item.name}
+                    {link.name}
                   </Link>
                 </li>
               ))}
@@ -166,15 +138,27 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-border">
+        {/* Bottom Section */}
+        <div className="border-t border-border mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-muted-foreground text-sm">
-              © {new Date().getFullYear()} SmartFarm AI. All rights reserved.
+            <p className="text-muted-foreground text-sm" data-editable="copyright">
+              {config.copyright}
             </p>
-            <p className="text-muted-foreground text-sm mt-4 md:mt-0">
-              Made with ❤️ for farmers worldwide
-            </p>
+            
+            {/* Legal Links */}
+            <div className="flex space-x-6 mt-4 md:mt-0">
+              {config.links.legal.map((link, idx) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                  data-editable={`links.legal[${idx}].name`}
+                  data-editable-href={`links.legal[${idx}].href`}
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>
